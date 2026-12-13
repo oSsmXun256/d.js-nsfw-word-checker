@@ -179,24 +179,17 @@ client.on("messageCreate", async message => {
     "ぜっちょう"
   ]
 
-  let connect_message = null;
-  for (let i = 0; i <= 2;i) {
-    const index = temp_ngword.findIndex(c => cv_to_h.includes(c));
-    console.log(index)
-
-    if(index === -1) {
-      i = 4;
-    } else {
-      const delete_ingo = temp_ngword.splice(index, 1);
-      if(connect_message === null) {
-        connect_message = delete_ingo;
-      } else {
-        connect_message = connect_message + "、" + delete_ingo;
-      }
-    }
+  const matches = [];
+  for (let index = 0; index < temp_ngword.length; index++) {
+    const word = temp_ngword[index];
+    if (!cv_to_h.includes(word)) continue;
+    console.log(index - matches.length);
+    matches.push(word);
   }
+  console.log(-1);
 
-  if(connect_message !== null) {
+  if (matches.length) {
+    const connect_message = matches.join("、");
     await message.reply({ embeds: [{
       footer: {
         icon_url: client.user.avatarURL({ format: 'jpg', size: 512}),
